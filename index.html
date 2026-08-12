@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dr. Ibidon Firmin Akpo | Enseignant-Chercheur • Coordonnateur BRPT • Ancien Maire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0A1A2F;
+            --navy-light: #0F2544;
+            --navy-deep: #050F1C;
+            --gold: #C6A34B;
+            --gold-bright: #E0C87C;
+            --gold-pale: #F2E5C9;
+            --ivory: #FCFAF6;
+            --white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-muted: #6B7280;
+            --border-gold: rgba(198, 163, 75, 0.25);
+            --shadow-gold: 0 15px 35px rgba(198,163,75,0.3);
+            --shadow-card: 0 25px 50px -12px rgba(0,0,0,0.25);
+            --transition-royal: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--ivory);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== LOADER ========== */
+        #loader {
+            position: fixed; inset: 0; background: var(--navy-deep); z-index: 99999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.9s ease, visibility 0.9s ease; pointer-events: all;
+        }
+        #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .loader-book {
+            width: 90px; height: 70px; position: relative; margin-bottom: 30px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .book {
+            width: 50px; height: 35px; background: var(--gold);
+            border-radius: 4px 8px 8px 4px;
+            position: relative;
+            transform: perspective(200px) rotateY(-20deg);
+            animation: openBook 2s infinite ease-in-out;
+            box-shadow: 0 0 20px rgba(198,163,75,0.4);
+        }
+        .book::before {
+            content: '';
+            position: absolute; left: 25px; top: 2px; bottom: 2px; width: 3px;
+            background: var(--navy-deep);
+        }
+        .book::after {
+            content: '';
+            position: absolute; right: 0; top: 0; width: 15px; height: 35px;
+            background: var(--gold-bright);
+            border-radius: 0 8px 8px 0;
+        }
+        .book-page {
+            position: absolute; left: 18px; top: 4px; width: 12px; height: 27px;
+            background: var(--ivory); border-radius: 2px;
+            animation: flipPage 2s infinite ease-in-out;
+            transform-origin: left center;
+        }
+        @keyframes openBook {
+            0%,100% { transform: perspective(200px) rotateY(-20deg); }
+            50% { transform: perspective(200px) rotateY(20deg); }
+        }
+        @keyframes flipPage {
+            0%,100% { transform: rotateY(0deg); }
+            50% { transform: rotateY(-80deg); }
+        }
+        .loader-name {
+            font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700;
+            color: var(--gold-bright); letter-spacing: 0.08em; text-align: center;
+            opacity: 0; animation: fadeUp 0.8s 0.4s ease forwards;
+        }
+        .loader-sub {
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.35em;
+            color: rgba(198,163,75,0.6); margin-top: 8px;
+            opacity: 0; animation: fadeUp 0.8s 0.7s ease forwards;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== NAVIGATION ========== */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 18px 50px; display: flex; align-items: center; justify-content: space-between;
+            background: transparent; transition: all 0.4s var(--transition-royal);
+        }
+        nav.scrolled {
+            background: rgba(10, 26, 47, 0.92); backdrop-filter: blur(25px);
+            padding: 12px 50px; box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+            border-bottom: 1px solid var(--border-gold);
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700;
+            color: var(--gold); letter-spacing: 0.06em; text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+        .nav-links a {
+            text-decoration: none; color: rgba(255,255,255,0.85); font-size: 0.8rem;
+            font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+            position: relative; padding-bottom: 4px; transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px;
+            background: var(--gold); transition: width 0.3s var(--transition-royal);
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--gold); color: var(--navy-deep) !important;
+            padding: 10px 24px; border-radius: 50px; font-weight: 700 !important;
+            font-size: 0.75rem !important; transition: all 0.35s !important; text-decoration: none;
+        }
+        .nav-cta:hover { background: var(--gold-bright); transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+        .nav-cta::after { display: none !important; }
+
+        .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; background: none; border: none; z-index: 1100; }
+        .hamburger span { width: 28px; height: 2.5px; background: var(--gold); display: block; transition: 0.35s; border-radius: 2px; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px,6px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px,-6px); }
+        .menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1040; opacity: 0; visibility: hidden; transition: 0.4s; }
+        .menu-overlay.active { opacity: 1; visibility: visible; }
+
+        /* ========== HERO ========== */
+        #hero {
+            position: relative; min-height: 100vh;
+            background: radial-gradient(ellipse at 30% 30%, var(--navy-light) 0%, var(--navy) 70%);
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .hero-pattern {
+            position: absolute; inset: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" opacity="0.04"><path d="M10 50 L90 50 M50 10 L50 90" stroke="%23C6A34B" stroke-width="1"/><circle cx="50" cy="50" r="8" stroke="%23C6A34B" stroke-width="0.8"/></svg>');
+            background-size: 120px 120px; pointer-events: none;
+        }
+        .hero-glow {
+            position: absolute; width: 500px; height: 500px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(198,163,75,0.12) 0%, transparent 70%);
+            top: -150px; right: -100px; pointer-events: none;
+            animation: floatGlow 10s infinite alternate;
+        }
+        @keyframes floatGlow {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(30px,-30px) scale(1.05); }
+        }
+        .hero-container {
+            position: relative; z-index: 2; display: flex; align-items: center; gap: 70px;
+            max-width: 1250px; width: 90%; padding: 130px 20px 80px;
+        }
+        .hero-portrait {
+            flex-shrink: 0; width: 370px; height: 460px;
+            border-radius: 50% 20% 50% 20% / 20% 50% 20% 50%; overflow: hidden;
+            border: 5px solid var(--gold); box-shadow: var(--shadow-card), 0 0 30px rgba(198,163,75,0.35);
+            transition: transform 0.5s var(--transition-royal);
+        }
+        .hero-portrait:hover { transform: scale(1.02) translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 12px rgba(198,163,75,0.15); }
+        .hero-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-badge {
+            position: absolute; bottom: -20px; right: -25px; background: var(--gold);
+            color: var(--navy-deep); font-family: 'Playfair Display', serif; font-weight: 800;
+            font-size: 0.9rem; padding: 12px 22px; border-radius: 8px; letter-spacing: 0.1em;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        .hero-text { flex: 1; color: var(--white); }
+        .hero-pre {
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.3em;
+            color: var(--gold-pale); margin-bottom: 14px;
+            opacity: 0; animation: slideLeft 0.8s 0.2s forwards;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 5.5vw, 3.8rem);
+            font-weight: 800; line-height: 1.1; margin-bottom: 12px;
+            opacity: 0; animation: slideLeft 0.8s 0.4s forwards;
+        }
+        .hero-title .gold { color: var(--gold-bright); text-shadow: 0 0 20px rgba(198,163,75,0.5); }
+        .hero-sub {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic;
+            color: rgba(255,255,255,0.75); margin-bottom: 18px;
+            opacity: 0; animation: slideLeft 0.8s 0.6s forwards;
+        }
+        .hero-desc {
+            font-size: 0.95rem; color: rgba(255,255,255,0.65); max-width: 520px;
+            margin-bottom: 30px; line-height: 1.8;
+            opacity: 0; animation: slideLeft 0.8s 0.8s forwards;
+        }
+        .hero-actions {
+            display: flex; gap: 16px; flex-wrap: wrap;
+            opacity: 0; animation: slideLeft 0.8s 1s forwards;
+        }
+        .btn-gold {
+            background: var(--gold); color: var(--navy-deep); padding: 14px 32px;
+            border-radius: 50px; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em;
+            text-transform: uppercase; text-decoration: none; transition: all 0.35s; border: none; cursor: pointer;
+        }
+        .btn-gold:hover { background: var(--gold-bright); transform: translateY(-3px); box-shadow: var(--shadow-gold); }
+        .btn-outline {
+            background: transparent; color: var(--white); border: 2px solid rgba(198,163,75,0.6);
+            padding: 14px 32px; border-radius: 50px; font-weight: 600; font-size: 0.8rem;
+            letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: all 0.35s;
+        }
+        .btn-outline:hover { border-color: var(--gold-bright); color: var(--gold-bright); background: rgba(198,163,75,0.06); transform: translateY(-3px); }
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(-45px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .scroll-hint {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            z-index: 5; text-align: center; animation: bounceDown 2s infinite;
+        }
+        .scroll-hint span {
+            font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.25em;
+            color: rgba(198,163,75,0.7); display: block; margin-bottom: 6px;
+        }
+        .scroll-line {
+            width: 2px; height: 35px; background: linear-gradient(to bottom, var(--gold), transparent);
+            margin: 0 auto; border-radius: 2px;
+        }
+        @keyframes bounceDown {
+            0%,100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(14px); }
+        }
+
+        /* ========== SECTIONS ========== */
+        .section { padding: 90px 40px; position: relative; }
+        .section-label {
+            font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.35em;
+            color: var(--gold); text-align: center; margin-bottom: 10px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.6rem);
+            font-weight: 700; text-align: center; color: var(--navy); margin-bottom: 14px;
+        }
+        .section-rule {
+            width: 70px; height: 3px; background: var(--gold);
+            margin: 0 auto 55px; border-radius: 2px;
+        }
+        #biographie { background: var(--white); }
+        .bio-grid {
+            display: flex; gap: 60px; max-width: 1150px; margin: 0 auto;
+            align-items: center; flex-wrap: wrap;
+        }
+        .bio-img {
+            flex: 0 0 320px; border-radius: 20px; overflow: hidden;
+            border: 3px solid var(--gold); box-shadow: var(--shadow-card);
+        }
+        .bio-img img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
+        .bio-text { flex: 1; min-width: 280px; }
+        .bio-text h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.8rem;
+            color: var(--navy); margin-bottom: 16px;
+        }
+        .bio-text p { color: #444; margin-bottom: 14px; font-size: 0.95rem; line-height: 1.8; }
+        .bio-stats { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 24px; }
+        .stat {
+            background: var(--ivory); border: 1px solid var(--border-gold);
+            padding: 14px 22px; border-radius: 12px; text-align: center;
+        }
+        .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); display: block; }
+        .stat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+
+        /* ========== PARCOURS ========== */
+        #parcours { background: var(--ivory); }
+        .timeline {
+            max-width: 800px; margin: 0 auto; position: relative; padding-left: 45px;
+        }
+        .timeline::before {
+            content: ''; position: absolute; left: 20px; top: 0; bottom: 0;
+            width: 2px; background: linear-gradient(to bottom, var(--gold), rgba(198,163,75,0.15));
+        }
+        .tl-item { position: relative; margin-bottom: 45px; padding-left: 30px; }
+        .tl-dot {
+            position: absolute; left: -32px; top: 6px; width: 14px; height: 14px;
+            background: var(--gold); border-radius: 50%; border: 3px solid var(--ivory);
+            box-shadow: 0 0 0 4px rgba(198,163,75,0.25); z-index: 2;
+        }
+        .tl-date { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+        .tl-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+        .tl-desc { font-size: 0.85rem; color: #555; line-height: 1.6; }
+
+        /* ========== ACTIONS ========== */
+        #actions { background: var(--white); }
+        .cards-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px; max-width: 1100px; margin: 0 auto;
+        }
+        .card {
+            background: var(--ivory); border-radius: 18px; padding: 35px 25px;
+            text-align: center; border: 1px solid transparent;
+            transition: all 0.4s var(--transition-royal); box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+        .card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: var(--shadow-card); }
+        .card-icon { font-size: 2.8rem; margin-bottom: 16px; }
+        .card h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--navy); margin-bottom: 10px; }
+        .card p { font-size: 0.85rem; color: #666; line-height: 1.7; }
+
+        /* ========== GALERIE ========== */
+        #galerie { background: var(--navy); }
+        #galerie .section-title { color: var(--white); }
+        #galerie .section-rule { background: var(--gold-bright); }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px; max-width: 1050px; margin: 0 auto;
+        }
+        .gallery-item {
+            position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1/1;
+            border: 2px solid transparent; transition: 0.4s; cursor: pointer;
+        }
+        .gallery-item:hover { border-color: var(--gold); transform: scale(1.03); box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-caption {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(10,26,47,0.85), transparent);
+            padding: 18px; color: #fff; font-weight: 500; font-size: 0.75rem;
+            opacity: 0; transition: opacity 0.4s;
+        }
+        .gallery-item:hover .gallery-caption { opacity: 1; }
+
+        /* ========== CONTACT ========== */
+        #contact { background: var(--navy-deep); text-align: center; }
+        #contact .section-title { color: var(--white); }
+        #contact .section-rule { background: var(--gold-bright); }
+        .contact-links {
+            display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;
+            max-width: 600px; margin: 0 auto 20px;
+        }
+        .contact-link {
+            display: flex; align-items: center; gap: 10px;
+            background: rgba(255,255,255,0.03); border: 1px solid var(--border-gold);
+            padding: 13px 26px; border-radius: 50px; text-decoration: none;
+            color: #ddd; font-weight: 500; font-size: 0.85rem; transition: 0.3s;
+        }
+        .contact-link:hover { background: rgba(198,163,75,0.08); border-color: var(--gold); transform: translateY(-3px); box-shadow: var(--shadow-gold); }
+        .contact-icon {
+            width: 34px; height: 34px; border-radius: 50%; background: var(--gold);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--navy-deep); font-weight: 700; font-size: 1rem;
+        }
+        .email-link { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold-bright); text-decoration: none; }
+        .email-link:hover { color: #fff; }
+
+        footer {
+            background: #020A12; text-align: center; padding: 25px; color: #777;
+            font-size: 0.7rem; letter-spacing: 0.08em; border-top: 1px solid var(--border-gold);
+        }
+        footer span { color: var(--gold); }
+
+        /* ========== REVEAL ========== */
+        .reveal {
+            opacity: 0; transform: translateY(45px);
+            transition: opacity 0.8s ease, transform 0.8s var(--transition-royal);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.25s; } .delay-3 { transition-delay: 0.4s; }
+
+        @media (max-width: 1024px) {
+            .hero-container { flex-direction: column; text-align: center; gap: 45px; padding-top: 140px; }
+            .hero-portrait { width: 280px; height: 360px; }
+            .hero-actions { justify-content: center; }
+            .bio-grid { flex-direction: column; }
+            .bio-img { max-width: 300px; margin: 0 auto; }
+            .bio-stats { justify-content: center; }
+            .section { padding: 70px 20px; }
+            .timeline { padding-left: 35px; }
+            .timeline::before { left: 14px; }
+            .tl-dot { left: -26px; width: 12px; height: 12px; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 14px 25px; }
+            nav.scrolled { padding: 10px 25px; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 75%; max-width: 320px;
+                height: 100vh; background: rgba(10,26,47,0.98); backdrop-filter: blur(30px);
+                flex-direction: column; justify-content: center; gap: 2.8rem;
+                transition: right 0.5s; z-index: 1050; border-left: 1px solid var(--border-gold);
+            }
+            .nav-links.active { right: 0; }
+            .hamburger { display: flex; }
+            .hero-portrait { width: 230px; height: 300px; }
+            .hero-title { font-size: 2.1rem; }
+            .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+        }
+        @media (max-width: 480px) {
+            .hero-title { font-size: 1.8rem; }
+            .hero-sub { font-size: 1rem; }
+            .btn-gold, .btn-outline { padding: 12px 22px; font-size: 0.7rem; }
+            .hero-portrait { width: 200px; height: 260px; }
+            .hero-badge { font-size: 0.7rem; padding: 8px 16px; right: -15px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-book">
+            <div class="book"></div>
+            <div class="book-page"></div>
+        </div>
+        <div class="loader-name">Dr. Ibidon Firmin Akpo</div>
+        <div class="loader-sub">Enseignant-Chercheur • BRPT • Ancien Maire</div>
+    </div>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <a href="#hero" class="nav-logo">Dr. I.F. Akpo</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#biographie" onclick="closeMenu()">Biographie</a></li>
+            <li><a href="#parcours" onclick="closeMenu()">Parcours</a></li>
+            <li><a href="#actions" onclick="closeMenu()">Actions</a></li>
+            <li><a href="#galerie" onclick="closeMenu()">Galerie</a></li>
+            <li><a href="#contact" class="nav-cta" onclick="closeMenu()">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-container">
+            <div class="hero-portrait reveal">
+                <img src="na.jpeg" alt="Dr. Ibidon Firmin Akpo" loading="eager">
+                <div class="hero-badge">Officier ONB</div>
+            </div>
+            <div class="hero-text">
+                <p class="hero-pre">Université de Parakou • Bénin</p>
+                <h1 class="hero-title">Dr. Ibidon Firmin <span class="gold">Akpo</span></h1>
+                <p class="hero-sub">Maître-Assistant CAMES • Coordonnateur National BRPT • Ancien Maire de Ouèssè</p>
+                <p class="hero-desc">
+                    Enseignant-chercheur en économie et sociologie rurale, il conjugue excellence académique
+                    et engagement politique. Porte-voix du mouvement "Bénin Révélé Pour Toujours",
+                    il œuvre pour la consolidation des réformes et le développement local.
+                </p>
+                <div class="hero-actions">
+                    <a href="#biographie" class="btn-gold">Découvrir son profil</a>
+                    <a href="#contact" class="btn-outline">Le contacter</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-hint"><span>Défiler</span><div class="scroll-line"></div></div>
+    </section>
+
+    <!-- BIOGRAPHIE -->
+    <section id="biographie" class="section">
+        <p class="section-label reveal">Le Savant & l'Élu</p>
+        <h2 class="section-title reveal">Biographie</h2>
+        <div class="section-rule reveal"></div>
+        <div class="bio-grid">
+            <div class="bio-img reveal delay-1"><img src="nb.jpeg" alt="Dr Akpo en fonction" loading="lazy"></div>
+            <div class="bio-text reveal delay-2">
+                <h3>Un engagement au croisement du savoir et de l'action</h3>
+                <p>
+                    <strong>Dr. Ibidon Firmin Akpo</strong> est Maître-Assistant des Universités du CAMES,
+                    rattaché au Département d'Économie et Sociologie Rurale de la Faculté d'Agronomie
+                    de l'Université de Parakou. Ses recherches portent sur la typologie des exploitations
+                    agricoles, la transformation agro-alimentaire et l'attractivité territoriale.
+                </p>
+                <p>
+                    Ancien Maire de la commune de Ouèssè (Collines), il a marqué son mandat par des
+                    réalisations majeures : inauguration d'un bâtiment communal de plus de 400 millions
+                    FCFA, amélioration de l'offre de santé (5 médecins dans la commune), et soutien aux
+                    investissements agricoles via le PADIAP.
+                </p>
+                <p>
+                    Aujourd'hui Coordonnateur national du mouvement <strong>Bénin Révélé Pour Toujours (BRPT)</strong>,
+                    il sillonne le pays pour promouvoir la démocratie, lutter contre la désinformation
+                    et soutenir la continuité des réformes. Il a été élevé Officier de l'Ordre National du Bénin.
+                </p>
+                <div class="bio-stats">
+                    <div class="stat"><span class="stat-num">CAMES</span><span class="stat-label">Maître-Assistant</span></div>
+                    <div class="stat"><span class="stat-num">400M+</span><span class="stat-label">Bâtiment communal</span></div>
+                    <div class="stat"><span class="stat-num">BRPT</span><span class="stat-label">Coordonnateur</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section id="parcours" class="section">
+        <p class="section-label reveal">Chronologie</p>
+        <h2 class="section-title reveal">Parcours & Expériences</h2>
+        <div class="section-rule reveal"></div>
+        <div class="timeline">
+            <div class="tl-item reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-date">Depuis 2023</div>
+                <div class="tl-title">Coordonnateur national du BRPT</div>
+                <div class="tl-desc">Mobilisation citoyenne dans le Borgou-Alibori, le Zou et les Collines pour promouvoir les réformes.</div>
+            </div>
+            <div class="tl-item reveal delay-1">
+                <div class="tl-dot"></div>
+                <div class="tl-date">2020 – 2023</div>
+                <div class="tl-title">Maire de Ouèssè (reconduit)</div>
+                <div class="tl-desc">Inauguration du bâtiment communal, renforcement du système de santé et du développement agricole.</div>
+            </div>
+            <div class="tl-item reveal delay-2">
+                <div class="tl-dot"></div>
+                <div class="tl-date">Depuis 2010</div>
+                <div class="tl-title">Enseignant-chercheur à l'Université de Parakou</div>
+                <div class="tl-desc">Publications sur l'agriculture de conservation, la production d'oignon et les dynamiques rurales.</div>
+            </div>
+            <div class="tl-item reveal delay-3">
+                <div class="tl-dot"></div>
+                <div class="tl-date">Distinction</div>
+                <div class="tl-title">Officier de l'Ordre National du Bénin</div>
+                <div class="tl-desc">Reconnaissance nationale pour services rendus à la communauté et à la recherche.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIONS / EXPERTISES -->
+    <section id="actions" class="section">
+        <p class="section-label reveal">Expertises</p>
+        <h2 class="section-title reveal">Domaines d'Intervention</h2>
+        <div class="section-rule reveal"></div>
+        <div class="cards-grid">
+            <div class="card reveal">
+                <span class="card-icon">🌾</span>
+                <h4>Agriculture & Ruralité</h4>
+                <p>Recherches sur les exploitations agricoles du Nord-Bénin, l'agriculture de conservation et la sécurité alimentaire.</p>
+            </div>
+            <div class="card reveal delay-1">
+                <span class="card-icon">🏛️</span>
+                <h4>Gouvernance Locale</h4>
+                <p>Expérience de maire : gestion municipale, développement des infrastructures et santé publique.</p>
+            </div>
+            <div class="card reveal delay-2">
+                <span class="card-icon">📢</span>
+                <h4>Mobilisation Citoyenne</h4>
+                <p>Coordination du BRPT, lutte contre la désinformation et promotion de la démocratie participative.</p>
+            </div>
+            <div class="card reveal delay-3">
+                <span class="card-icon">🎓</span>
+                <h4>Enseignement & Recherche</h4>
+                <p>Encadrement d'étudiants, publications académiques et expertise pour les politiques publiques.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section id="galerie" class="section">
+        <p class="section-label reveal">Instantanés</p>
+        <h2 class="section-title reveal">Galerie</h2>
+        <div class="section-rule reveal"></div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal"><img src="na.jpeg" alt="Portrait officiel" loading="lazy"><div class="gallery-caption">Portrait officiel</div></div>
+            <div class="gallery-item reveal delay-1"><img src="nb.jpeg" alt="Cérémonie" loading="lazy"><div class="gallery-caption">Distinction ONB</div></div>
+            <div class="gallery-item reveal delay-2"><img src="nc.jpeg" alt="Bâtiment communal" loading="lazy"><div class="gallery-caption">Inauguration bâtiment</div></div>
+            <div class="gallery-item reveal delay-3"><img src="nd.jpeg" alt="Mobilisation" loading="lazy"><div class="gallery-caption">Tournée BRPT</div></div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+        <p class="section-label reveal">Échangeons</p>
+        <h2 class="section-title reveal">Contact & Réseaux</h2>
+        <div class="section-rule reveal"></div>
+        <div class="contact-links reveal delay-1">
+            <a href="mailto:firminakpo@yahoo.fr" class="contact-link"><span class="contact-icon">✉️</span> firminakpo@yahoo.fr</a>
+            <a href="#" class="contact-link"><span class="contact-icon">f</span> Facebook</a>
+        </div>
+        <a href="mailto:firminakpo@yahoo.fr" class="email-link reveal delay-2">firminakpo@yahoo.fr</a>
+    </section>
+
+    <footer>
+        <p>© 2026 <span>Dr. Ibidon Firmin Akpo</span> — Enseignant-Chercheur & Coordonnateur BRPT. Ouèssè, Bénin.</p>
+    </footer>
+
+    <script>
+        (function() {
+            const loader = document.getElementById('loader');
+            window.addEventListener('load', () => {
+                setTimeout(() => { loader.classList.add('hidden'); document.body.style.overflow = ''; }, 2200);
+            });
+            if (document.readyState === 'complete') {
+                setTimeout(() => { loader.classList.add('hidden'); document.body.style.overflow = ''; }, 2000);
+            }
+            document.body.style.overflow = 'hidden';
+
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const overlay = document.getElementById('menuOverlay');
+            const openMenu = () => { navLinks.classList.add('active'); hamburger.classList.add('active'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; };
+            const closeMenu = () => { navLinks.classList.remove('active'); hamburger.classList.remove('active'); overlay.classList.remove('active'); document.body.style.overflow = ''; };
+            hamburger.addEventListener('click', () => navLinks.classList.contains('active') ? closeMenu() : openMenu());
+            overlay.addEventListener('click', closeMenu);
+            window.closeMenu = closeMenu;
+
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            reveals.forEach(el => observer.observe(el));
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        const offset = navbar.offsetHeight + 20;
+                        window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - offset, behavior: 'smooth' });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
